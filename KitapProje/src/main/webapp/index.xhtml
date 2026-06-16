@@ -1,0 +1,76 @@
+<ui:composition template="/template.xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+    <ui:define name="content">
+
+        <h:form>
+
+            <!-- BAŞLIK -->
+            <div class="text-center mb-4">
+                <h2>Hoş Geldiniz</h2>
+                <h4 class="text-muted">
+                    Merhaba, #{sessionScope.kullanıcı.kullaniciAdi}
+                </h4>
+            </div>
+
+            <!-- AÇIKLAMA -->
+            <div class="text-center mb-5">
+                <p class="lead">
+                    Kitapları inceleyebilir, sepetinize ürün ekleyebilir
+                    ve siparişlerinizi görüntüleyebilirsiniz.
+                </p>
+            </div>
+
+            <!-- KARTLAR -->
+            <div class="row text-center">
+
+                <!-- KİTAPLAR -->
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">📚 Kitaplar</h5>
+                            <p class="card-text">Tüm kitapları görüntüle</p>
+
+                            <h:commandButton value="Git"
+                                             action="/app/kitaplar.xhtml?faces-redirect=true"
+                                             styleClass="btn btn-primary w-100"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEPET -->
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">🛒 Sepet</h5>
+                            <p class="card-text">Sepetindeki ürünleri gör</p>
+
+                            <h:commandButton value="Git"
+                                             action="/app/sepet.xhtml?faces-redirect=true"
+                                             styleClass="btn btn-success w-100"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SİPARİŞLER -->
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">📦 Siparişler</h5>
+                            <p class="card-text">Geçmiş siparişlerini incele</p>
+
+                            <h:commandButton value="Git"
+                                             action="/app/siparisler.xhtml?faces-redirect=true"
+                                             styleClass="btn btn-warning w-100"/>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

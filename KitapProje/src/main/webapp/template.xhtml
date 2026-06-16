@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>Kitap Projesi</title>
+
+    <h:outputStylesheet library="css" name="bootstrap.min.css"/>
+    <h:outputScript library="js" name="bootstrap.bundle.min.js"/>
+
+
+</h:head>
+
+<h:body>
+
+    <!-- NAVBAR -->
+    <h:form>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+
+            <!-- LOGO -->
+            <h:link outcome="/index" styleClass="navbar-brand" value="KitapProje"/>
+
+            <!-- MENÜ -->
+            <div class="collapse navbar-collapse">
+
+                <ul class="navbar-nav me-auto">
+
+                    <li class="nav-item">
+                        <h:link outcome="/kitaplar" value="Kitaplar" styleClass="nav-link"/>
+                    </li>
+
+                    <li class="nav-item">
+                        <h:link outcome="/app/sepet" value="Sepet" styleClass="nav-link"/>
+                    </li>
+
+                    <li class="nav-item">
+                        <h:link outcome="/app/siparisler" value="Siparişler" styleClass="nav-link"/>
+                    </li>
+
+                    <li class="nav-item">
+                        <h:link outcome="/app/profil" value="Profil" styleClass="nav-link"/>
+                    </li>
+
+                    <ui:fragment rendered="#{sessionScope.kullanıcı.rol eq 'ADMIN'}">
+                        <li class="nav-item">
+
+                            <h:link outcome="/panel/kitapYonetim.xhtml"
+                                    value="Panel"
+                                    styleClass="nav-link"/>
+
+                        </li>
+                    </ui:fragment>
+
+                </ul>
+
+                <!-- SAĞ TARAF -->
+                <!-- LOGGED IN -->
+                <ui:fragment rendered="#{not empty sessionScope.kullanıcı}">
+
+    <span class="navbar-text text-white me-3">
+        #{sessionScope.kullanıcı.kullaniciAdi}
+    </span>
+
+                    <h:commandButton value="Çıkış"
+                                     action="#{girişBean.cıkısYap()}"
+                                     styleClass="btn btn-danger btn-sm"/>
+
+                </ui:fragment>
+
+                <!-- NOT LOGGED IN -->
+                <ui:fragment rendered="#{empty sessionScope.kullanıcı}">
+
+                    <h:link outcome="/login.xhtml"
+                            value="Giriş Yap"
+                            styleClass="btn btn-success btn-sm"/>
+
+                </ui:fragment>
+
+            </div>
+
+        </nav>
+    </h:form>
+
+    <!-- CONTENT -->
+    <div class="container mt-4 content-wrapper">
+        <ui:insert name="content" />
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            © 2026 KitapProje | Tüm hakları saklıdır
+        </div>
+    </footer>
+
+</h:body>
+</html>

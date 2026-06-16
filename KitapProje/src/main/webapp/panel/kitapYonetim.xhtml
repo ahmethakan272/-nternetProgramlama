@@ -1,0 +1,132 @@
+<ui:composition template="/template.xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:define name="content">
+
+        <h:form class="container mt-4">
+
+            <!-- BAŞLIK -->
+            <h2 class="mb-4">📚 Kitap Yönetimi</h2>
+
+            <!-- FORM KART -->
+            <div class="card shadow-sm p-4 mb-4">
+
+                <!-- KITAP AD -->
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <h:outputText value="Kitap Adı:" styleClass="fw-bold"/>
+                    </div>
+                    <div class="col-md-9">
+                        <h:inputText value="#{kitapBean.kitap.baslik}"
+                                     styleClass="form-control"
+                                     placeholder="Kitap adı giriniz"/>
+                    </div>
+                </div>
+
+                <!-- FIYAT -->
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <h:outputText value="Fiyat:" styleClass="fw-bold"/>
+                    </div>
+                    <div class="col-md-9">
+                        <h:inputText value="#{kitapBean.kitap.fiyat}"
+                                     styleClass="form-control"
+                                     placeholder="Fiyat giriniz"/>
+                    </div>
+                </div>
+
+                <!-- 🔥 KATEGORİ (FIXED - ID BIND) -->
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <h:outputText value="Kategori:" styleClass="fw-bold"/>
+                    </div>
+                    <div class="col-md-9">
+
+                        <h:selectOneMenu value="#{kitapBean.kitap.kategori.kategoriId}"
+                                         styleClass="form-select">
+
+                            <f:selectItem itemLabel="Seçiniz" itemValue="#{null}" />
+
+                            <f:selectItems value="#{kategoriBean.kategoriler}"
+                                           var="k"
+                                           itemLabel="#{k.kategoriAdi}"
+                                           itemValue="#{k.kategoriId}" />
+
+                        </h:selectOneMenu>
+
+                    </div>
+                </div>
+
+                <!-- BUTONLAR -->
+                <div class="d-flex gap-2">
+
+                    <h:commandButton value="Ekle"
+                                     action="#{kitapBean.kitapEkle}"
+                                     styleClass="btn btn-success"/>
+
+                    <h:commandButton value="Güncelle"
+                                     action="#{kitapBean.kitapGüncelle}"
+                                     styleClass="btn btn-primary"/>
+
+                    <h:commandButton value="Temizle"
+                                     action="#{kitapBean.clearForm}"
+                                     styleClass="btn btn-secondary"/>
+
+                </div>
+
+            </div>
+
+            <!-- KİTAP LİSTESİ -->
+            <div class="card shadow-sm p-3">
+
+                <h:dataTable value="#{kitapBean.kitaplar}" var="b"
+                             styleClass="table table-striped table-hover table-bordered">
+
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        #{b.kitapId}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Ad</f:facet>
+                        #{b.baslik}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Fiyat</f:facet>
+                        #{b.fiyat} ₺
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Kategori</f:facet>
+                        #{b.kategori.kategoriAdi}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">İşlem</f:facet>
+
+                        <div class="d-flex gap-2">
+
+                            <h:commandButton value="Seç"
+                                             action="#{kitapBean.formDoldur(b)}"
+                                             styleClass="btn btn-warning btn-sm"/>
+
+                            <h:commandButton value="Sil"
+                                             action="#{kitapBean.kitapSil(b)}"
+                                             styleClass="btn btn-danger btn-sm"/>
+
+                        </div>
+
+                    </h:column>
+
+                </h:dataTable>
+
+            </div>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

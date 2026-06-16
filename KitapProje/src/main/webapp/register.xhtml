@@ -1,0 +1,64 @@
+<ui:composition template="/template.xhtml"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+    <ui:define name="content">
+
+        <h:form class="container d-flex justify-content-center align-items-center"
+                style="min-height: 70vh;">
+
+            <div class="card shadow p-4" style="width: 420px;">
+
+                <!-- BAŞLIK -->
+                <h3 class="text-center mb-4">📝 Kayıt Ol</h3>
+
+                <!-- KULLANICI ADI -->
+                <div class="mb-3">
+                    <label class="form-label">Kullanıcı Adı</label>
+                    <h:inputText value="#{kullanıcıBean.kullanıcı.kullaniciAdi}"
+                                 styleClass="form-control"
+                                 required="true"/>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <h:inputText value="#{kullanıcıBean.kullanıcı.email}"
+                                 styleClass="form-control"
+                                 required="true"/>
+                </div>
+
+                <!-- ŞİFRE -->
+                <div class="mb-3">
+                    <label class="form-label">Şifre</label>
+                    <h:inputSecret value="#{kullanıcıBean.kullanıcı.sifre}"
+                                   styleClass="form-control"
+                                   required="true"/>
+                </div>
+
+                <!-- BUTON -->
+                <div class="d-grid mb-3">
+                    <h:commandButton value="Kayıt Ol"
+                                     action="#{kullanıcıBean.kullanıcıEkle}"
+                                     styleClass="btn btn-success"/>
+                </div>
+
+                <!-- MESAJ -->
+                <h:messages globalOnly="true"
+                            styleClass="text-success text-center"/>
+
+                <!-- LOGIN LINK -->
+                <div class="text-center mt-3">
+                    Zaten hesabın var mı?
+                    <h:outputLink value="#{request.contextPath}/login.xhtml">
+                        Giriş Yap
+                    </h:outputLink>
+                </div>
+
+            </div>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
